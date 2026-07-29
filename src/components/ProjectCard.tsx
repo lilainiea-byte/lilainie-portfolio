@@ -44,6 +44,13 @@ const categoryStyles: Record<
     tagFg: "text-ink/60",
     accent: "border-ink/20",
   },
+  "creative-design": {
+    thumbBg: "bg-terracotta-tint",
+    thumbFg: "text-terracotta",
+    tagBg: "bg-terracotta-tint",
+    tagFg: "text-terracotta",
+    accent: "border-terracotta/30",
+  },
 };
 
 export default function ProjectCard({ project }: { project: Project }) {

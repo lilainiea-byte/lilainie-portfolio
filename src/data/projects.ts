@@ -1,4 +1,4 @@
-export type ProjectCategory = "coordination" | "partnerships" | "implementation" | "data" | "freelance";
+export type ProjectCategory = "coordination" | "partnerships" | "implementation" | "data" | "freelance" | "creative-design";
 
 export type Project = {
   slug: string;
@@ -178,6 +178,23 @@ export const projects: Project[] = [
       { src: "/images/projects/mcmaster-yearbook-subteam-bts.jpg", label: "Sub-team BTS" },
       { src: "/images/projects/mcmaster-yearbook-raw-shot.jpg", label: "Raw Image Shot by Lilainie" },
       { src: "/images/projects/mcmaster-yearbook-edited-spread.jpg", label: "Edited Spread" },
+    ],
+  },
+  {
+    slug: "brainstorm-africa",
+    title: "Media and Content Strategist",
+    context: "Brainstorm Africa",
+    description:
+      "I craft stories people care about and engineer the distribution channels that bring them to life. Whether it's tapping into local culture to reignite love for a beloved food brand, launching accessible luxury in West Africa, or making digital healthcare feel warm and human, my focus is always on clarity, resonance, and reach. I've built brand identities, content calendars, and channel strategies that transform quiet ideas into household names. Click below to explore highlighted work.",
+    tags: ["Creative Design", "Partnerships", "Implementation", "Continuous Improvement"],
+    category: "creative-design",
+    image: "/images/projects/brainstorm-africa.png",
+    imagePosition: "50% 50%",
+    impact: ["Brand Strategy", "Social Content", "Visual Direction"],
+    extraLinks: [
+      { label: "Zurii Eyewear", url: "https://www.brainstormafrica.com/case-zurii-eyewear.html" },
+      { label: "Koffee Lounge", url: "https://www.brainstormafrica.com/case-koffee-lounge.html" },
+      { label: "Opal Wellness", url: "https://www.brainstormafrica.com/case-opal-wellness.html" },
     ],
   },
 ];
