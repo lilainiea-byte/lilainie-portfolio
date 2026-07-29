@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { projects } from "@/data/projects";
 import AnimatedProjectGrid from "@/components/AnimatedProjectGrid";
 
@@ -7,6 +8,9 @@ export const metadata: Metadata = {
   description:
     "Selected work across program coordination, partnerships, and implementation — from youth STEAM programming to dementia-care initiatives.",
 };
+
+// Rendered per-request so the ?focus= filter is applied server-side (no flash on deep links).
+export const dynamic = "force-dynamic";
 
 export default function Projects() {
   return (
@@ -25,7 +29,9 @@ export default function Projects() {
 
       <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <AnimatedProjectGrid projects={projects} />
+          <Suspense>
+            <AnimatedProjectGrid projects={projects} />
+          </Suspense>
         </div>
       </section>
     </>

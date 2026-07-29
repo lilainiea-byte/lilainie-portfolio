@@ -14,6 +14,7 @@ const pillars = [
   {
     title: "Project Coordination",
     sub: "Keeping programs on track by managing logistics, timelines, and stakeholder communication from planning through to delivery.",
+    focus: "coordination",
     bg: "bg-ink/5",
     fg: "text-ink/60",
     icon: (
@@ -28,6 +29,7 @@ const pillars = [
   {
     title: "Partnerships",
     sub: "Building and coordinating cross-sector partnerships that connect institutions with the communities they serve.",
+    focus: "partnerships",
     bg: "bg-lavender-tint",
     fg: "text-lavender-deep",
     icon: (
@@ -41,6 +43,7 @@ const pillars = [
   {
     title: "Implementation",
     sub: "Turning research and knowledge into programming that actually works on the ground.",
+    focus: "implementation",
     bg: "bg-terracotta-tint",
     fg: "text-terracotta",
     icon: (
@@ -55,6 +58,7 @@ const pillars = [
   {
     title: "Continuous Improvement",
     sub: "Using data and emerging tools to make smarter decisions and strengthen how services are designed and delivered.",
+    focus: "improvement",
     bg: "bg-teal-tint",
     fg: "text-teal",
     icon: (
@@ -66,6 +70,7 @@ const pillars = [
   {
     title: "Creative Design",
     sub: "Full cycle creative work, from strategy and concept through production to evaluation.",
+    focus: "creative",
     bg: "bg-terracotta-tint",
     fg: "text-terracotta",
     icon: (
@@ -227,7 +232,10 @@ export default function About() {
                   delay={i * 0.08}
                   className="min-w-[80%] snap-start md:min-w-0"
                 >
-                  <div className="flex items-start gap-3.5 p-4 h-full border border-border rounded-md bg-white md:bg-white/60 hover:border-border-strong transition-colors">
+                  <Link
+                    href={`/projects?focus=${p.focus}`}
+                    className="group flex items-start gap-3.5 p-4 h-full border border-border rounded-md bg-white md:bg-white/60 hover:border-border-strong transition-colors"
+                  >
                     <div className={`w-9 h-9 rounded-sm flex items-center justify-center shrink-0 ${p.bg} ${p.fg}`}>
                       {p.icon}
                     </div>
@@ -237,7 +245,13 @@ export default function About() {
                         {p.sub}
                       </p>
                     </div>
-                  </div>
+                    <span
+                      aria-hidden="true"
+                      className="text-ink-hint text-lg group-hover:translate-x-1 group-hover:text-terracotta transition-transform ml-auto self-center"
+                    >
+                      &rarr;
+                    </span>
+                  </Link>
                 </FadeUp>
               ))}
               <FadeUp
