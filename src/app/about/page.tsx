@@ -152,63 +152,58 @@ export default function About() {
 
             <FadeUp>
               <p className="text-base md:text-xl leading-relaxed">
-                In university there was nowhere for Black students to talk about
-                mental health, so I co-founded a wellness group alongside the
-                only Black female counsellor available to students at the time.
-                Then came McMaster&apos;s first podcast and radio show centred on
-                African immigrant student life, made for any student who needed
-                to hear their own experience reflected back.
+                Black students at my university had little to no space to talk
+                about mental health, so I co-created the space, a wellness group
+                with the only Black female counsellor we had at the time. Then
+                came a podcast/radio show for anyone who needed to hear their own
+                story said out loud.
               </p>
             </FadeUp>
 
             <FadeUp>
               <p className="text-base md:text-xl leading-relaxed">
-                Those projects taught me something I&apos;ve never let go of:{" "}
+                I&apos;ve been doing a version of that ever since.{" "}
                 <span className="font-bold text-terracotta">
-                  good intentions start things, but structure is what keeps them
-                  standing.
-                </span>{" "}
-                Every program I&apos;ve coordinated since has been an exercise in
-                building the scaffolding first.
+                  Find the people, find what they&apos;re missing, and build the
+                  thing that lets it exist, then keep it standing long-term
+                </span>
+                . It&apos;s how I&apos;ve coordinated community programs, how
+                I&apos;ve brought partners to the same table, and how I turn a
+                good idea on a whiteboard into something that fully functions. I
+                like the whole arc, from the first messy conversation to the
+                version that holds.
               </p>
             </FadeUp>
 
             <FadeUp>
               <p className="text-base md:text-xl leading-relaxed">
-                My background in Human Behavioural Sciences is why I catch gaps
-                like that in the first place. I notice patterns quickly, and when
-                I find a problem I don&apos;t stop at the surface, I dig for its
-                &ldquo;why.&rdquo;{" "}
                 <span className="font-bold text-terracotta">
-                  People will tell you where a system is failing long before the
-                  data does,
+                  Media is where a lot of me lives.
                 </span>{" "}
-                if you know how to pay attention.
+                I film, edit, write, design and shoot photos. I love to create,
+                and I love to create effectively in my voice even more.{" "}
+                <span className="font-bold text-terracotta">
+                  This site is one of my creations. I taught myself to code with
+                  AI and built it on my own.
+                </span>{" "}
+                Whatever I make, I want it to feel like it could only have come
+                from me, and I want anyone to be able to walk into it.
               </p>
             </FadeUp>
 
             <FadeUp>
               <p className="text-base md:text-xl leading-relaxed">
-                That builder&apos;s streak is also how this site exists.{" "}
+                Underneath it all is{" "}
                 <span className="font-bold text-terracotta">
-                  I taught myself to code with AI so I could design and build it
-                  entirely on my own,
+                  my background in Human Behavioural Sciences.
                 </span>{" "}
-                and I&apos;ve stayed close to where the technology is heading ever
-                since. Whatever I make, I want it to be unique but never at the
-                cost of being accessible.
-              </p>
-            </FadeUp>
-
-            <FadeUp>
-              <p className="text-base md:text-xl leading-relaxed">
-                And the care that started all of this doesn&apos;t stop when the
-                workday does.{" "}
+                I notice patterns fast, and people will tell you where a system
+                is failing long before the data does, if you know how to pay
+                attention.{" "}
                 <span className="font-bold text-terracotta">
-                  It&apos;s what pushes me to give my free time to doing better,
-                </span>{" "}
-                as a child life volunteer at SickKids and a member of the
-                Research Advisory Committee at MLSE LaunchPad.
+                  Good intentions start things, structure keeps them standing,
+                  and the best structure is the kind you never notice is there.
+                </span>
               </p>
             </FadeUp>
           </div>
