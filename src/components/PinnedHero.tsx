@@ -161,7 +161,7 @@ export default function PinnedHero() {
               Request my resume
             </Link>
           </div>
-          <p className="font-body text-sm text-ink/70 mt-5">Open to program coordination, partnerships &amp; implementation roles &middot; Toronto &middot; hybrid or remote</p>
+          <p className="font-body text-sm text-ink/70 mt-5">Open to Project Coordination, Strategic Partnerships, &amp; Creative Communications roles &middot; Toronto &middot; hybrid or remote</p>
         </FadeUp>
       </div>
     </section>
