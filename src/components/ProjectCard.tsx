@@ -45,11 +45,11 @@ const categoryStyles: Record<
     accent: "border-ink/20",
   },
   "creative-design": {
-    thumbBg: "bg-terracotta-tint",
-    thumbFg: "text-terracotta",
-    tagBg: "bg-terracotta-tint",
-    tagFg: "text-terracotta",
-    accent: "border-terracotta/30",
+    thumbBg: "bg-ink/5",
+    thumbFg: "text-ink/50",
+    tagBg: "bg-ink/10",
+    tagFg: "text-ink/70",
+    accent: "border-ink/20",
   },
 };
 
