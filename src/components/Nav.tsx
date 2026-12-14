@@ -1,92 +1,154 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/toolkit", label: "Toolkit" },
-  { href: "/projects", label: "Projects" },
+  { href: "/projects", label: "Work" },
+  { href: "/projects#lab", label: "Lab" },
+  { href: "/contact", label: "Contact" },
 ];
+
+const overlayLinks = [...links, { href: "/toolkit", label: "Toolkit", sub: true }];
 
 export default function Nav() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // The overlay is open only for the path it was opened on, so any route change closes it.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === pathname;
+  const [dark, setDark] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  const close = useCallback((returnFocus = false) => {
+    setOpenAt(null);
+    if (returnFocus) buttonRef.current?.focus();
+  }, []);
+
+  // Header colour follows the section under it: dark sections carry [data-dark],
+  // the growing portrait carries [data-grow] and counts once it has mostly filled the screen.
+  useEffect(() => {
+    let frame = 0;
+    let lastY = window.scrollY;
+    let idle = 0;
+    const check = () => {
+      frame = 0;
+      const y = window.scrollY;
+      // Stopped scrolling while hidden: bring the header back.
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => setHidden(false), 600);
+      if (y < 120) {
+        setHidden(false);
+        lastY = y;
+      } else if (y > lastY + 4) {
+        setHidden(true);
+        lastY = y;
+      } else if (y < lastY - 8) {
+        setHidden(false);
+        lastY = y;
+      }
+      let isDark = false;
+      document.querySelectorAll<HTMLElement>("[data-dark]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < 40 && r.bottom > 40) isDark = true;
+      });
+      document.querySelectorAll<HTMLElement>("[data-grow]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const travel = r.height - window.innerHeight;
+        const p = travel > 0 ? Math.min(1, Math.max(0, -r.top / travel)) : 1;
+        if (r.top < 40 && r.bottom > 40 && p > 0.5) isDark = true;
+      });
+      setDark(isDark);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      window.clearTimeout(idle);
+    };
+  }, [pathname]);
+
+  // After a click navigation focus stays on the header link; drop it unless it is keyboard focus.
+  useEffect(() => {
+    const a = document.activeElement;
+    if (a instanceof HTMLElement && a.closest("header.hd") && !a.matches(":focus-visible")) a.blur();
+  }, [pathname]);
+
+  // Overlay: lock scroll, Esc closes and returns focus, move focus inside.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    overlayRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, close]);
+
+  const current = (href: string) =>
+    !href.includes("#") && pathname === href ? "page" : undefined;
 
   return (
-    <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-ink/10">
-      <div className="mx-auto max-w-6xl px-6 py-5 flex items-center justify-between">
-        <Link
-          href="/"
-          className="font-body font-bold tracking-[0.2em] text-sm uppercase"
-        >
-          Lilainie Adjei-Addo
+    <>
+      <header className={`hd${dark ? " dk" : ""}${open ? " mo" : ""}${hidden ? " hid" : ""}`}>
+        <Link className="la" href="/" aria-label="Lilainie Adjei-Addo, home" onClick={() => close()}>
+          LA
         </Link>
-
-        <nav className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`text-sm uppercase tracking-wide transition-colors ${
-                pathname === link.href
-                  ? "text-terracotta font-bold"
-                  : "text-ink/70 hover:text-terracotta"
-              }`}
-            >
-              {link.label}
+        <nav className="links" aria-label="Main">
+          {links.map((l) => (
+            <Link key={l.label} href={l.href} aria-current={current(l.href)}>
+              {l.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className={`font-body text-sm font-bold uppercase tracking-wide px-5 py-2.5 text-cream rounded-sm hover:opacity-80 transition-opacity ${
-              pathname === "/contact" ? "bg-terracotta" : "bg-ink"
-            }`}
-          >
-            Let&apos;s connect
-          </Link>
         </nav>
-
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          ref={buttonRef}
+          type="button"
+          className="menub"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpenAt(open ? null : pathname)}
         >
-          <span className="w-6 h-0.5 bg-ink" />
-          <span className="w-6 h-0.5 bg-ink" />
-          <span className="w-6 h-0.5 bg-ink" />
+          <i />
+          <i />
         </button>
-      </div>
-
-      {open && (
-        <nav className="md:hidden flex flex-col gap-4 px-6 pb-6">
-          {links.map((link) => (
+      </header>
+      <div
+        id="site-menu"
+        ref={overlayRef}
+        className={`ov${open ? " open" : ""}`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <nav aria-label="Menu">
+          {overlayLinks.map((l) => (
             <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className={`text-base uppercase tracking-wide ${
-                pathname === link.href
-                  ? "text-terracotta font-bold"
-                  : "text-ink/70"
-              }`}
+              key={l.label}
+              href={l.href}
+              className={"sub" in l ? "sub" : undefined}
+              aria-current={current(l.href)}
+              onClick={() => close()}
             >
-              {link.label}
+              {l.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className={`font-body text-sm font-bold uppercase tracking-wide px-5 py-2.5 text-cream rounded-sm w-fit ${
-              pathname === "/contact" ? "bg-terracotta" : "bg-ink"
-            }`}
-          >
-            Let&apos;s connect
-          </Link>
         </nav>
-      )}
-    </header>
+      </div>
+    </>
   );
 }

@@ -1,12 +1,13 @@
 # Lilainie Adjei-Addo — Portfolio Website
 
-Personal portfolio for Lilainie Adjei-Addo, a behavioural science / partnerships / implementation professional based in Toronto.
+Personal portfolio for Lilainie Adjei-Addo, who works where research, design and AI meet, based in Toronto.
 
 ## Stack
 
-- **Next.js 14** App Router (TypeScript)
-- **Tailwind CSS** with custom design tokens
-- **`next/image`** for all images
+- **Next.js 16** App Router (TypeScript), React 19
+- **Tailwind CSS v4** (`@tailwindcss/postcss`); tokens in `src/app/globals.css` under `@theme inline`
+- **`next/image`** for all images; **framer-motion** only for the project detail view
+- Design: "The Red Room" (approved mockup in `design/mockups-2026-12/round3/g-red-room.html`; `design/` is reference only and is never imported)
 
 ## Dev server
 
@@ -16,36 +17,40 @@ npm run dev
 
 Runs on http://localhost:3000.
 
-## Design tokens (Tailwind / CSS variables)
+## Design tokens
 
-Defined in `src/app/globals.css` and `tailwind.config.ts`:
+White page, ink `#0E0E0E`, single accent `#E0461F`, cream `#F6F1E8` only as a band behind featured cases and AI tool cards.
 
 | Token | Usage |
 |---|---|
-| `lavender` / `lavender-tint` / `lavender-deep` | Primary page header backgrounds |
-| `terracotta` / `terracotta-tint` / `terracotta-deep` | Accent colour (headings, buttons, highlights) |
-| `teal` / `teal-tint` | Secondary accent |
-| `ink` / `ink-muted` / `ink-hint` | Body text shades |
-| `cream` | Section backgrounds |
-| `border` / `border-strong` | Card borders |
+| `ink`, `accent`, `cream`, `muted`, `rule` | Tailwind colours (`text-ink`, `bg-accent`, ...) and CSS vars `--ink`, `--accent`, `--cream`, `--muted`, `--rule` |
+| `--g` | Page gutter `clamp(20px, 5vw, 64px)` used by `.wrap` |
 
-Fonts: `font-display` (display/headings), `font-script` (handwritten accent), `font-body` (body/UI).
+Fonts (next/font/google, variables `--f-display`, `--f-serif`, `--f-body`, `--f-mono`): Familjen Grotesk 700 (`.disp`, headlines, -0.04em, line-height .92), Instrument Serif italic (`.it`, one accent word per headline), Inter (body), JetBrains Mono (`.mono` labels).
+
+Shared classes live in `@layer components` in `globals.css` (`.disp .it .mono .acc .wrap .pill .chip .duo .case .li .lp ...`). Vertical rhythm uses `svh` units. A single `@media (prefers-reduced-motion: reduce)` block at the end of that file shows final states for every animation.
 
 ## Pages
 
 | Route | File | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | Hero with portrait photo, intro blurb, CTA |
-| `/about` | `src/app/about/page.tsx` | Bio paragraphs + "Where I focus" pillars |
-| `/toolkit` | `src/app/toolkit/page.tsx` | Software tiles + certifications list, data in `src/data/toolkit.ts` |
-| `/projects` | `src/app/projects/page.tsx` | Grid of ProjectCards |
-| `/contact` | `src/app/contact/page.tsx` | Contact links + availability chips |
+| `/` | `src/app/page.tsx` | Hero + steel orb, growing portrait, manifesto + duotone faces, past/now/next, how I work, Lab, featured teaser |
+| `/about` | `src/app/about/page.tsx` | Lead headline, portrait, five paragraphs, links to Work and Toolkit |
+| `/projects` | `src/app/projects/page.tsx` | Lab first (`#lab`), then `WorkExplorer`. `?type=lab|programs|campaigns`; dynamic (reads searchParams). Old `?focus=` is ignored |
+| `/toolkit` | `src/app/toolkit/page.tsx` | Collapsible `<details>` groups from `src/data/toolkit.ts`; certifications keep an empty state |
+| `/contact` | `src/app/contact/page.tsx` | Email, LinkedIn, social dashboard, `#resume` form |
 
-## Key components
+## Key components (`src/components/`)
 
-- **`src/components/ProjectCard.tsx`** — client component (`"use client"`), handles expandable modal. Modal uses `bg-white` (not `bg-paper` which is undefined). Body scroll locked via `useEffect`.
-- **`src/components/Nav.tsx`** — site navigation
-- **`src/components/ResumeRequest.tsx`** — client component; resume request form on `/contact#resume` that composes a prefilled mailto (no backend, nothing stored). There is intentionally NO resume download — Lilainie tailors the resume per industry and sends it manually.
+- **`Nav.tsx`**: fixed header (LA, desktop links, round menu button) and full-screen overlay. Header turns white over any element with `data-dark` or `data-grow` (past 50%). Overlay is `inert` when closed, Esc closes and returns focus.
+- **`Footer.tsx`**: dark `data-dark` footer ("Let's talk.", LinkedIn, Email, resume link).
+- **`GrowPortrait.tsx`**: sticky stage in a 280svh section; scroll progress drives a circular `clip-path` from a small disc to full screen, then fades in the portrait and name. One rAF per scroll frame, only clip-path/opacity/transform written.
+- **`ManifestoText.tsx`**: word-by-word scroll reveal. **`Orb.tsx`**: steel sphere with pointer-tracked highlights.
+- **`Duo.tsx`**: duotone circle photo (grayscale multiply on accent, noise overlay; full colour on hover or tap when `interactive`).
+- **`LabSection.tsx`**: the two Lab panels; text comes from `projects.ts`, visuals (blurred wireframe stamped "Private build", log lines) are components.
+- **`WorkExplorer.tsx`**: filters (All, Lab, Programs, Campaigns; URL kept in sync with `history.replaceState`), featured case cards, More work list.
+- **`ProjectCard.tsx`**: exports `ProjectModal`, the detail view (dialog, focus trap, Esc, scroll lock, focus return).
+- **`ResumeRequest.tsx`**: resume request form on `/contact#resume`; composes a prefilled mailto (no backend, nothing stored). There is intentionally NO resume download.
 
 ## Project data
 
@@ -55,30 +60,26 @@ All projects live in **`src/data/projects.ts`**. To add a project, append to the
 type Project = {
   slug: string;
   title: string;
-  context: string;        // e.g. "Skills For Change (Non-Profit)"
-  description: string;
+  context: string;
+  description: string;           // paragraphs separated by \n\n
   tags: string[];
-  category: ProjectCategory; // "coordination" | "partnerships" | "implementation" | "data" | "freelance"
-  image?: string;         // path under /public/images/projects/
-  imagePosition?: string; // CSS object-position, e.g. "50% 50%"
-  link?: string;          // external URL
-  fileUrl?: string;       // path under /public/files/projects/
-  extraFiles?: { label: string; url: string }[];  // shown in modal
-  extraImages?: { src: string; label?: string }[]; // shown in modal
-  extraLinks?: { label: string; url: string }[];  // shown in modal
-  impact?: string[];      // short stat chips: first 2 shown on card, all in modal
+  type: "lab" | "programs" | "campaigns";
+  featured?: boolean;            // large case card on /projects and in the home teaser
+  display?: { lead: string; accent: string }; // headline split, accent in serif italic
+  blurb?: string; caseMeta?: string[]; stats?: { value; label }[]; chips?: string[]; // case card content
+  heroPhoto?: Photo; insetPhoto?: Photo;   // duotone circles on case cards
+  initials?: string; listNote?: string;    // More work list row
+  status?: string; cta?: { label; href }; note?: string; // Lab items
+  image?: string; imagePosition?: string;  // list thumbnail + detail view
+  link?: string; fileUrl?: string;
+  extraFiles?, extraImages?, extraLinks?;  // detail view
+  impact?: string[];             // detail view only, not on cards
 };
 ```
 
-Current projects (in order):
-1. **Black Youth In STEAM** — Skills For Change, coordination
-2. **Ubuntu In Dementia Care** — Skills For Change, coordination
-3. **Concept: CAMH Social Campaign** — Personal Design, coordination (has 3 supplemental PDFs)
-4. **Pee4Pizza: Campus STI Testing Campaign** — McMaster Student Wellness Centre, coordination
-5. **The McMaster Community Fridge** — McMaster Student Wellness Centre, coordination
-6. **Content & Events Strategist** — Freelance, Larger Than Life, freelance
-7. **Intergenerational Cookbook Program** — Skills For Change, coordination
-8. **McMaster Inaugural Black Student Year Book** — BSSC, coordination
+Current projects (in order): Black Youth In STEAM, Ubuntu In Dementia Care, Pee4Pizza, CAMH Social Campaign (these four featured); McMaster Community Fridge, Content & Events Strategist (LTL), Intergenerational Cookbook, Black Student Year Book, Brainstorm Africa; Lab: Care that travels, Paper trail.
+
+Never use the words "AYARESA" or "Receipts" in the app.
 
 ## Static assets
 
@@ -86,22 +87,9 @@ Current projects (in order):
 - `public/images/projects/` — project thumbnails
 - `public/files/projects/` — supplemental PDFs for project modals
 
-## Hero photo crop technique
-
-The portrait uses an oversized inner wrapper to zoom/crop without CSS transform math:
-
-```tsx
-<div className="relative w-full h-full rounded-sm overflow-hidden">
-  <div className="absolute" style={{ top: "-30%", left: "-30%", width: "160%", height: "160%" }}>
-    <Image src="/images/portrait-v2.jpg" fill className="object-cover"
-      style={{ objectPosition: "50% 25%" }} />
-  </div>
-</div>
-```
-
 ## Things to add / in progress
 
 - More supplemental media for Projects 1 and 2 (extraFiles / extraImages)
 - More projects (user adding them one by one)
 - Resume PDF (user will provide)
-- Toolkit page (`/toolkit`) is scaffolded with empty states; software logos go in `public/images/toolkit/` and entries get appended to `software`/`certifications` in `src/data/toolkit.ts` (user adding them one by one)
+- Toolkit: logos go in `public/images/toolkit/`; add entries to `tools` (with a `group`) or `certifications` in `src/data/toolkit.ts`

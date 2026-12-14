@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Lilainie Adjei-Addo — People. Systems. Impact.";
+export const alt = "Lilainie Adjei-Addo | Curious about the people who don't come back.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function loadGoogleFont(font: string, text: string) {
-  const url = `https://fonts.googleapis.com/css2?family=${font}&text=${encodeURIComponent(text)}`;
+async function loadGoogleFont(family: string, text: string) {
+  const url = `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`;
   const css = await (await fetch(url)).text();
   const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/);
   if (resource) {
@@ -16,10 +16,11 @@ async function loadGoogleFont(font: string, text: string) {
 }
 
 export default async function Image() {
-  const text =
-    "LILAINIE ADJEI-ADDO PEOPLE. SYSTEMS. IMPACT. Behavioural Science · Creativity · Partnerships · Implementation";
-
-  const antonFont = await loadGoogleFont("Anton", text);
+  const grotesk = await loadGoogleFont(
+    "Familjen+Grotesk:wght@700",
+    "Curious about the people who don't come Lilainie Adjei-Addo / Toronto",
+  );
+  const serif = await loadGoogleFont("Instrument+Serif:ital@1", "back.");
 
   return new ImageResponse(
     (
@@ -29,77 +30,52 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#c4b5d9",
+          justifyContent: "space-between",
+          backgroundColor: "#ffffff",
           padding: "72px",
-          fontFamily: "Anton",
+          fontFamily: "Grotesk",
+          color: "#0e0e0e",
+          position: "relative",
         }}
       >
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
+            position: "absolute",
+            right: 72,
+            top: 72,
+            width: 220,
+            height: 220,
+            borderRadius: 220,
+            background: "linear-gradient(180deg, #f4f5f7 0%, #8b9099 40%, #16171a 75%, #e0461f 100%)",
           }}
-        >
-          <p
+        />
+        <p style={{ margin: 0, fontSize: 26, letterSpacing: "0.06em", color: "#6b6762" }}>
+          Lilainie Adjei-Addo / Toronto
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", maxWidth: 900 }}>
+          <span style={{ fontSize: 104, lineHeight: 0.95, letterSpacing: "-0.04em", marginRight: 26 }}>
+            Curious about the people who don&apos;t come
+          </span>
+          <span
             style={{
-              margin: 0,
-              fontSize: 28,
-              color: "#1a1a1a",
-              letterSpacing: "0.3em",
-              textTransform: "uppercase",
+              fontFamily: "Serif",
+              fontStyle: "italic",
+              fontSize: 118,
+              lineHeight: 0.95,
+              color: "#e0461f",
             }}
           >
-            LILAINIE ADJEI-ADDO
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            flex: 1,
-            justifyContent: "center",
-          }}
-        >
-          <p style={{ margin: 0, fontSize: 150, color: "#d4431e", lineHeight: 1.02 }}>
-            PEOPLE.
-          </p>
-          <p style={{ margin: 0, fontSize: 150, color: "#d4431e", lineHeight: 1.02 }}>
-            SYSTEMS.
-          </p>
-          <p style={{ margin: 0, fontSize: 150, color: "#d4431e", lineHeight: 1.02 }}>
-            IMPACT.
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-          }}
-        >
-          <p
-            style={{
-              margin: 0,
-              fontSize: 26,
-              color: "rgba(26,26,26,0.65)",
-              letterSpacing: "0.12em",
-            }}
-          >
-            Behavioural Science · Creativity · Partnerships · Implementation
-          </p>
+            back.
+          </span>
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        {
-          name: "Anton",
-          data: antonFont,
-          style: "normal",
-        },
+        { name: "Grotesk", data: grotesk, style: "normal", weight: 700 },
+        { name: "Serif", data: serif, style: "italic", weight: 400 },
       ],
-    }
+    },
   );
 }

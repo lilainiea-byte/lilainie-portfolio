@@ -17,46 +17,40 @@ export default function ResumeRequest() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white/70 border border-border rounded-md p-7">
-      <div className="mb-4">
-        <label htmlFor="name" className="font-body text-xs uppercase tracking-[0.15em] text-ink-hint mb-1.5 block">
+    <form onSubmit={handleSubmit} className="reqf">
+      <div className="fld">
+        <label htmlFor="name" className="mono">
           Name
         </label>
         <input
           id="name"
           type="text"
           required
+          autoComplete="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full bg-white border border-border rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors"
         />
       </div>
 
-      <div className="mb-4">
-        <label htmlFor="email" className="font-body text-xs uppercase tracking-[0.15em] text-ink-hint mb-1.5 block">
+      <div className="fld">
+        <label htmlFor="email" className="mono">
           Email
         </label>
         <input
           id="email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full bg-white border border-border rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors"
         />
       </div>
 
-      <div className="mb-4">
-        <label htmlFor="reason" className="font-body text-xs uppercase tracking-[0.15em] text-ink-hint mb-1.5 block">
+      <div className="fld">
+        <label htmlFor="reason" className="mono">
           Reason
         </label>
-        <select
-          id="reason"
-          required
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-          className="w-full bg-white border border-border rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors"
-        >
+        <select id="reason" required value={reason} onChange={(e) => setReason(e.target.value)}>
           <option value="" disabled>
             Select a reason
           </option>
@@ -66,28 +60,24 @@ export default function ResumeRequest() {
         </select>
       </div>
 
-      <div className="mb-4">
-        <label htmlFor="message" className="font-body text-xs uppercase tracking-[0.15em] text-ink-hint mb-1.5 block">
-          Message <span className="normal-case tracking-normal">(optional)</span>
+      <div className="fld">
+        <label htmlFor="message" className="mono">
+          Message (optional)
         </label>
         <textarea
           id="message"
           rows={3}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Anything you'd like to add — role, company, timeline…"
-          className="w-full bg-white border border-border rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta transition-colors"
+          placeholder="Anything you'd like to add: role, company, timeline"
         />
       </div>
 
-      <button
-        type="submit"
-        className="bg-terracotta text-cream font-body font-bold uppercase tracking-wide text-sm px-6 py-3 rounded-sm hover:bg-terracotta-deep transition-colors"
-      >
+      <button type="submit" className="pill">
         Request resume
       </button>
-      <p className="text-xs text-ink-hint mt-3">
-        Submitting opens your email app with everything pre-filled — nothing is stored on this site.
+      <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 14 }}>
+        Submitting opens your email app with everything pre-filled. Nothing is stored on this site.
       </p>
     </form>
   );

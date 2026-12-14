@@ -1,49 +1,52 @@
 import type { Metadata } from "next";
-import { Anton, Caveat, DM_Sans, Space_Grotesk } from "next/font/google";
+import { Familjen_Grotesk, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
 
-const anton = Anton({
-  variable: "--font-display",
+const familjen = Familjen_Grotesk({
+  variable: "--f-display",
+  subsets: ["latin"],
+  weight: ["500", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--f-serif",
   subsets: ["latin"],
   weight: "400",
+  style: "italic",
 });
 
-const caveat = Caveat({
-  variable: "--font-script",
+const inter = Inter({
+  variable: "--f-body",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-body",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--f-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
+const description =
+  "Lilainie Adjei-Addo works where research, design and AI meet. She studies why people engage or walk away, and designs programs, services and products around how they actually behave.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lilainie.com"),
   title: {
-    default: "Lilainie Adjei-Addo — People. Systems. Impact.",
-    template: "%s — Lilainie Adjei-Addo",
+    default: "Lilainie Adjei-Addo | Research, service design and AI",
+    template: "%s | Lilainie Adjei-Addo",
   },
-  description:
-    "Behavioural science meets implementation. A connector at heart and strategist by skill, working across partnerships, program coordination, and implementation.",
+  description,
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Lilainie Adjei-Addo",
-    title: "Lilainie Adjei-Addo — People. Systems. Impact.",
-    description:
-      "Behavioural science meets implementation. A connector at heart and strategist by skill, working across partnerships, program coordination, and implementation.",
+    title: "Lilainie Adjei-Addo | Research, service design and AI",
+    description,
     locale: "en_CA",
   },
   twitter: {
@@ -59,12 +62,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${caveat.variable} ${dmSans.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${familjen.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-ink font-body">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-white text-ink font-body">
+        <a className="skip" href="#top">
+          Skip to content
+        </a>
         <Nav />
-        <main className="flex-1">{children}</main>
+        <main id="top" className="flex-1">
+          {children}
+        </main>
         <Footer />
+        <Reveal />
         <Analytics />
       </body>
     </html>

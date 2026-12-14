@@ -1,39 +1,28 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { projects } from "@/data/projects";
-import AnimatedProjectGrid from "@/components/AnimatedProjectGrid";
+import LabSection from "@/components/LabSection";
+import WorkExplorer from "@/components/WorkExplorer";
+import { parseType } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "Work",
   description:
-    "Selected work across program coordination, partnerships, and implementation — from youth STEAM programming to dementia-care initiatives.",
+    "The Lab and selected work: youth programs, health campaigns and products in progress, each designed around why people engage or walk away.",
 };
 
-// Rendered per-request so the ?focus= filter is applied server-side (no flash on deep links).
+// Rendered per request so a deep link like /projects?type=lab arrives already filtered (no flash).
 export const dynamic = "force-dynamic";
 
-export default function Projects() {
+export default async function Projects({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const type = parseType((await searchParams).type);
   return (
-    <>
-      <section className="bg-lavender">
-        <div className="mx-auto max-w-6xl px-6 pt-16 pb-12 md:pt-24 md:pb-20">
-          <p className="font-script text-2xl text-ink mb-4">Selected work</p>
-          <h1
-            className="font-display uppercase text-terracotta leading-[0.9]"
-            style={{ fontSize: "clamp(3rem, 10vw, 7rem)" }}
-          >
-            PROJECTS
-          </h1>
-        </div>
-      </section>
-
-      <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <Suspense>
-            <AnimatedProjectGrid projects={projects} />
-          </Suspense>
-        </div>
-      </section>
-    </>
+    <div style={{ paddingTop: "clamp(40px, 8svh, 90px)" }}>
+      <h1 className="sr-only">Work</h1>
+      <LabSection />
+      <WorkExplorer key={type} initialType={type} />
+    </div>
   );
 }
