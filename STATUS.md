@@ -3,7 +3,7 @@
 Last updated: 2026-12-13
 
 ## Where it stands
-Live at https://www.lilainie.com (Vercel, auto-deploys on push to `main`). Repo `lilainiea-byte/lilainie-portfolio`.
+Live at https://www.lilainie.com (Vercel, auto-deploys on push to `main`). The Red Room redesign went live 2026-12-13 (commit f0edc4c). GitHub push uses a classic token "portfolio push Dec 2026" stored in the Mac keychain; it expires 2027-01-12. Repo `lilainiea-byte/lilainie-portfolio`.
 Last commit on `main` work: 2026-07-29 (availability line, About pillar order).
 Technical detail lives in `CLAUDE.md`. Use the `ship` skill to publish.
 
@@ -26,6 +26,7 @@ Technical detail lives in `CLAUDE.md`. Use the `ship` skill to publish.
 - Has Web Analytics been turned on in the Vercel dashboard?
 
 ## Log (newest first)
+- 2026-12-13: Toolkit AI group renamed Applied AI & Experimentation, 7 cards. Committed the redesign (f0edc4c) and pushed it to main with a new GitHub token (old keychain login was stale). Live on www.lilainie.com.
 - 2026-12-13: Fixed the header after a click, added reappear-on-stop and home scroll reveals. She wants it to replace the live site after this; next is commit, Vercel preview, then merge to main.
 - 2026-12-13: Built C+ headers and the scroll-away header.
 - 2026-12-13: About rewritten in her voice, Paper trail rename, C+ header mockup made.
