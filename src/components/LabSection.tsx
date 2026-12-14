@@ -83,7 +83,7 @@ export default function LabSection({ heading = "h2", link = false }: { heading?:
             <span className="mono k">Things I&apos;m building</span>
           </div>
           <div className="col">
-            <p className="lede">Two things I&apos;m building with AI, in the open.</p>
+            <p className="lede">Some of the things I&apos;m working on now:</p>
           </div>
           <div className="col">
             <span className="mono k">{builds} builds &middot; In progress</span>

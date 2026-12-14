@@ -14,7 +14,7 @@ type Props = {
   interactive?: boolean;
 };
 
-/** Duotone circle photo: greyscale multiplied over the accent colour, full colour on hover or tap. */
+/** Duotone circle photo: greyscale multiplied over the accent colour, full colour on hover (mouse) or tap. */
 export default function Duo({ src, alt, position, fit, sizes, className = "", interactive }: Props) {
   const [full, setFull] = useState(false);
   const img = (

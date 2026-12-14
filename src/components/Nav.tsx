@@ -32,23 +32,37 @@ export default function Nav() {
   // the growing portrait carries [data-grow] and counts once it has mostly filled the screen.
   useEffect(() => {
     let frame = 0;
-    let lastY = window.scrollY;
+    let anchor = window.scrollY;
     let idle = 0;
-    const check = () => {
-      frame = 0;
-      const y = window.scrollY;
-      // Stopped scrolling while hidden: bring the header back.
+    let touching = false;
+    let scrolled = false;
+    const armIdle = () => {
       window.clearTimeout(idle);
-      idle = window.setTimeout(() => setHidden(false), 600);
-      if (y < 120) {
-        setHidden(false);
-        lastY = y;
-      } else if (y > lastY + 4) {
-        setHidden(true);
-        lastY = y;
-      } else if (y < lastY - 8) {
-        setHidden(false);
-        lastY = y;
+      idle = window.setTimeout(() => {
+        if (!touching) setHidden(false);
+      }, 600);
+    };
+    const check = (fromResize = false) => {
+      frame = 0;
+      // Clamp to the real range so iOS rubber-band bounce is not read as scrolling.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), Math.max(max, 0));
+      const real = scrolled || !fromResize;
+      scrolled = false;
+      if (!real) {
+        anchor = y;
+      } else {
+        if (!touching) armIdle();
+        if (y < 120) {
+          setHidden(false);
+          anchor = y;
+        } else if (y > anchor) {
+          setHidden(true);
+          anchor = y;
+        } else if (y < anchor - 40) {
+          setHidden(false);
+          anchor = y;
+        }
       }
       let isDark = false;
       document.querySelectorAll<HTMLElement>("[data-dark]").forEach((el) => {
@@ -64,14 +78,32 @@ export default function Nav() {
       setDark(isDark);
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check);
+      scrolled = true;
+      if (!frame) frame = requestAnimationFrame(() => check());
+    };
+    const onResize = () => {
+      if (!frame) frame = requestAnimationFrame(() => check(true));
+    };
+    const onTouchStart = () => {
+      touching = true;
+      window.clearTimeout(idle);
+    };
+    const onTouchEnd = () => {
+      touching = false;
+      armIdle();
     };
     check();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       if (frame) cancelAnimationFrame(frame);
       window.clearTimeout(idle);
     };
