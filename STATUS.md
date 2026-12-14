@@ -26,6 +26,7 @@ Technical detail lives in `CLAUDE.md`. Use the `ship` skill to publish.
 - Has Web Analytics been turned on in the Vercel dashboard?
 
 ## Log (newest first)
+- 2026-12-13: Phone fixes live (0a39cff): header now stays hidden while scrolling on iPhone, circle photos stay round and red while scrolling (colour on deliberate tap only), Lab intro reads "Some of the things I'm working on now:". Tested in Chrome's phone mode; still to check on her real iPhone.
 - 2026-12-13: Toolkit AI group renamed Applied AI & Experimentation, 7 cards. Committed the redesign (f0edc4c) and pushed it to main with a new GitHub token (old keychain login was stale). Live on www.lilainie.com.
 - 2026-12-13: Fixed the header after a click, added reappear-on-stop and home scroll reveals. She wants it to replace the live site after this; next is commit, Vercel preview, then merge to main.
 - 2026-12-13: Built C+ headers and the scroll-away header.
