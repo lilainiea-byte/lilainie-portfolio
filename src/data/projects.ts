@@ -57,6 +57,21 @@ export type Project = {
 // render as large case cards on /projects; the rest go in the "More work" list.
 export const projects: Project[] = [
   {
+    slug: "the-network-women-in-technology",
+    title: "The Network: Women in Technology",
+    context: "The King's Trust Canada (Non-Profit)",
+    description:
+      "A networking event only works if people know where to be and when. For the Toronto edition of The Network: Women in Technology, our series with KPMG, I designed and built a microsite for the day, prototyping it with Claude Code. The agenda, the demo stations, and everything in between lived in one place, and young people kept pulling it up from start to finish.\n\nBehind the scenes on all three editions, Calgary, Vancouver and Toronto, I set up registration, built automated emails to keep people in the loop, and turned each event's data into an insight deck for the team. My favourite part comes after the event, when the data tells us what to try next time.",
+    type: "programs",
+    featured: true,
+    display: { lead: "The ", accent: "Network" },
+    blurb: "An event about AI in tech careers, with a microsite I built using AI. Young people kept coming back to it all day.",
+    caseMeta: ["The Network", "The King's Trust Canada", "With KPMG"],
+    chips: ["Calgary, Vancouver, Toronto", "Microsite built with AI prototyping"],
+    initials: "TN",
+    tags: ["MEL", "Data", "AI Prototyping", "Automation", "Implementation"],
+  },
+  {
     slug: "black-youth-in-steam",
     title: "Black Youth In STEAM",
     context: "Skills For Change (Non-Profit)",
