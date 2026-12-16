@@ -68,7 +68,13 @@ export const projects: Project[] = [
     blurb: "An event about AI in tech careers, with a microsite I built using AI. Young people kept coming back to it all day.",
     caseMeta: ["The Network", "The King's Trust Canada", "With KPMG"],
     chips: ["Calgary, Vancouver, Toronto", "Microsite built with AI prototyping"],
-    initials: "TN",
+    heroPhoto: {
+      src: "/images/projects/network-kpmg-toronto.jpg",
+      alt: "Lilainie holding a King's Trust Canada photo frame at The Network in Toronto",
+      position: "50% 42%",
+    },
+    image: "/images/projects/network-kpmg-toronto.jpg",
+    imagePosition: "50% 42%",
     tags: ["MEL", "Data", "AI Prototyping", "Automation", "Implementation"],
   },
   {
