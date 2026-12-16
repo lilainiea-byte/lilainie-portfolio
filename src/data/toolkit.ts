@@ -80,6 +80,9 @@ export const tools: Tool[] = [
   { name: "RedCap", group: "research", logo: "/images/toolkit/redcap.png" },
   { name: "NVivo", group: "research", logo: "/images/toolkit/nvivo.png" },
   { name: "Tableau", group: "research", logo: "/images/toolkit/tableau.svg" },
+  { name: "Excel", group: "research", logo: "/images/toolkit/excel.svg" },
+  { name: "Power BI", group: "research", logo: "/images/toolkit/power-bi.svg" },
+  { name: "Power Automate", group: "research", logo: "/images/toolkit/power-automate.svg" },
 
   { name: "Canva", group: "design", logo: "/images/toolkit/canva.svg" },
   { name: "Adobe Suite", group: "design", logo: "/images/toolkit/adobe.svg" },

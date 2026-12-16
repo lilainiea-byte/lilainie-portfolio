@@ -7,9 +7,9 @@ import Duo from "@/components/Duo";
 import { projects, typeLabels } from "@/data/projects";
 
 const faces = [
-  { src: "/images/projects/byis-award-ceremony.jpg", alt: "Lilainie at the Black Youth In STEAM award event", position: "50% 30%", caption: "Black Youth In STEAM" },
-  { src: "/images/projects/pee4pizza-team-photo.jpg", alt: "The Pee4Pizza team holding hand-made signs", position: "50% 62%", caption: "Pee4Pizza" },
-  { src: "/images/projects/mcmaster-yearbook-raw-shot.jpg", alt: "Four students posed together for the yearbook", position: "50% 40%", caption: "Black Student Year Book" },
+  { src: "/images/projects/byis-award-ceremony.jpg", alt: "Lilainie at the Black Youth In STEAM award event", position: "50% 30%", caption: "Projects & Programs" },
+  { src: "/images/projects/pee4pizza-team-photo.jpg", alt: "The Pee4Pizza team holding hand-made signs", position: "50% 62%", caption: "Campaigns" },
+  { src: "/images/projects/mcmaster-yearbook-raw-shot.jpg", alt: "Four students posed together for the yearbook", position: "50% 40%", caption: "Freelance & Creative Work" },
   { src: "/images/projects/mcmaster-yearbook-subteam-bts.jpg", alt: "Behind the scenes with the yearbook team", position: "50% 40%", caption: "Behind the scenes" },
 ];
 
