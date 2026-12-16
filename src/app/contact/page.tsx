@@ -32,11 +32,8 @@ export default function Contact() {
             </div>
             <div className="col">
               <div className="btns">
-                <a className="pill" href="mailto:lilainiea@gmail.com">
-                  lilainiea@gmail.com
-                </a>
                 <a
-                  className="pill o"
+                  className="pill"
                   href="https://www.linkedin.com/in/lilainie"
                   target="_blank"
                   rel="noopener noreferrer"
